@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huntra-labs/huntra-proof/blob/main/proof.schema.json",
+  "title": "Huntra proof of backtest",
+  "type": "object",
+  "required": ["strategy", "report"],
+  "properties": {
+    "strategy": { "$ref": "#/$defs/strategy" },
+    "report": { "$ref": "#/$defs/report" },
+    "author": {
+      "type": "object",
+      "required": ["address", "signature"],
+      "properties": {
+        "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+        "signature": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$", "description": "EIP-191 signature of the message from messageOf(report)." }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" },
+    "strategy": {
+      "type": "object",
+      "required": ["kind", "market", "hours", "p", "side", "size", "leverage", "maxDrawdown", "slippageBps"],
+      "properties": {
+        "kind": { "enum": ["trend", "breakout", "reversion", "funding"] },
+        "market": { "type": "string", "pattern": "^[A-Za-z0-9]{1,16}$" },
+        "hours": { "enum": [1, 4] },
+        "p": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "side": { "enum": ["both", "long", "short"] },
+        "size": { "type": "number", "minimum": 1, "maximum": 100 },
+        "leverage": { "type": "number", "minimum": 1, "maximum": 20 },
+        "maxDrawdown": { "type": "number", "minimum": 1, "maximum": 90 },
+        "slippageBps": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["return", "maxDrawdown", "trades", "winRate", "score", "costs", "funding", "hold", "stopped"],
+      "properties": {
+        "return": { "type": "number" },
+        "maxDrawdown": { "type": "number" },
+        "trades": { "type": "integer", "minimum": 0 },
+        "winRate": { "type": "number" },
+        "score": { "type": "number" },
+        "costs": { "type": "number" },
+        "funding": { "type": "number" },
+        "hold": { "type": "number" },
+        "stopped": { "type": "boolean" }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": ["engine", "market", "from", "split", "to", "dataHash", "strategyHash", "attempts", "costs", "seen", "unseen", "luckBar", "checks", "passed", "hash"],
+      "properties": {
+        "engine": { "const": "huntra-engine/0.1" },
+        "market": { "type": "string" },
+        "from": { "type": "integer" },
+        "split": { "type": "integer" },
+        "to": { "type": "integer", "description": "End of the data, a full hour in unix seconds." },
+        "dataHash": { "$ref": "#/$defs/hash" },
+        "strategyHash": { "$ref": "#/$defs/hash" },
+        "attempts": { "type": "integer", "minimum": 1 },
+        "costs": {
+          "type": "object",
+          "required": ["feeBps", "slippageBps", "funding"],
+          "properties": { "feeBps": { "type": "number" }, "slippageBps": { "type": "number" }, "funding": { "const": "hourly, from Lighter" } }
+        },
+        "seen": { "$ref": "#/$defs/result" },
+        "unseen": { "$ref": "#/$defs/result" },
+        "luckBar": { "type": "number", "minimum": 1 },
+        "checks": {
+          "type": "array",
+          "items": { "type": "object", "required": ["name", "ok", "text"], "properties": { "name": { "type": "string" }, "ok": { "type": "boolean" }, "text": { "type": "string" } } }
+        },
+        "passed": { "type": "boolean" },
+        "hash": { "$ref": "#/$defs/hash", "description": "SHA-256 of the JSON of the report without hash, in this key order." }
+      }
+    }
+  }
+}
