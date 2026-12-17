@@ -49,7 +49,7 @@
     "huntra-proof": "dist/cli.js"
   },
   "dependencies": {
-    "huntra-backtest": "file:../huntra-backtest",
+    "huntra-backtest": "github:huntra-labs/huntra-backtest#v0.1.0",
     "viem": "2.58.6"
   }
 }
