@@ -1,0 +1,54 @@
+{
+  "name": "huntra-proof",
+  "version": "0.1.0",
+  "description": "The Huntra proof of backtest file: format, JSON schema, hash checks and EIP-191 author signatures.",
+  "license": "Apache-2.0",
+  "author": "Huntra",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "proof.schema.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "prepare": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huntra-labs/huntra-proof.git"
+  },
+  "homepage": "https://github.com/huntra-labs/huntra-proof",
+  "keywords": [
+    "huntra",
+    "proof",
+    "backtest",
+    "eip-191",
+    "signature",
+    "robinhood-chain",
+    "perps"
+  ],
+  "devDependencies": {
+    "@types/node": "26.1.1",
+    "typescript": "5.9.3"
+  },
+  "bin": {
+    "huntra-proof": "dist/cli.js"
+  },
+  "dependencies": {
+    "huntra-backtest": "file:../huntra-backtest",
+    "viem": "2.58.6"
+  }
+}
