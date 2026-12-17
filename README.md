@@ -63,6 +63,8 @@ console.log(ok, rows.map((r) => r.name).join(", "));
 }
 ```
 
+A full signed example is in [`examples/btc-trend-signed.json`](examples/btc-trend-signed.json). It is signed with a public test key (`0x11` repeated 32 times) that holds no funds.
+
 The full schema is in [`proof.schema.json`](proof.schema.json). Import it as `huntra-proof/proof.schema.json`.
 
 - `report.hash` is the SHA-256 of the JSON of the report without `hash`, in the key order of the engine.
