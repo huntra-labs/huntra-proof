@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Get the Huntra packages that this package uses
+        run: |
+          for r in huntra-backtest; do
+            git clone --depth 1 --branch v0.1.0 https://github.com/huntra-labs/$r.git ../$r
+            (cd ../$r && npm ci)
+          done
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: The CLI checks a real proof file
+        run: |
+          node dist/cli.js check tests/fixtures/btc-trend.json
+          set +e
+          sed 's/"attempts": 1/"attempts": 2/' tests/fixtures/btc-trend.json | node dist/cli.js check -; test $? -eq 1 || exit 1
