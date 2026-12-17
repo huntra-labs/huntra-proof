@@ -2,7 +2,7 @@
 
 The proof of backtest file of [Huntra](https://dapp.huntra.app): format, JSON schema, hash checks and EIP-191 author signatures.
 
-A proof file holds the strategy, the report and, if the builder signed it, the author. The Huntra studio downloads this file, and `POST https://dapp.huntra.app/api/proof` returns it.
+A proof file holds the strategy, the report and, if the builder signed it, the author. The Huntra app downloads this file, and `POST https://dapp.huntra.app/api/proof` returns it.
 
 This package checks a proof file with no network. It does not re-run the backtest. For a re-run on Lighter data, use [huntra-verify](https://github.com/huntra-labs/huntra-verify).
 
@@ -103,7 +103,7 @@ Exit codes: 0 ok, 1 a check failed or an error, 2 usage error or not a proof fil
 | `readProof(text)` | Reads a proof file. Throws when it is not a Huntra proof. The strategy is parsed. |
 | `checkProof(proof)` | Rows `{ name, ok, text }` and `ok`. No network. |
 | `signProof(proof, privateKey)` | Returns the proof with an `author`. |
-| `messageOf(report)` | The EIP-191 message. Same text as in the studio. |
+| `messageOf(report)` | The EIP-191 message. Same text as in the app. |
 
 ## Limits
 
