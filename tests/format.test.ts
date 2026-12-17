@@ -1,11 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { test } from "node:test";
 import { messageOf, readProof } from "../src/format.ts";
-
-// A real reply of POST https://dapp.huntra.app/api/proof for the BTC trend starter with to = 1797465600.
-export const fixture = () => readFile(join(import.meta.dirname, "fixtures", "btc-trend.json"), "utf8");
+import { fixture } from "./helpers.ts";
 
 test("readProof reads a reply of the proof API", async () => {
   const p = readProof(await fixture());
